@@ -1,0 +1,743 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Philip Matsangaise | Portfolio</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+:root{
+  --bg:#050816;
+  --surface:#0f172a;
+  --card:rgba(15,23,42,.75);
+  --border:rgba(255,255,255,.08);
+  --text:#f8fafc;
+  --muted:#94a3b8;
+  --primary:#38bdf8;
+  --secondary:#8b5cf6;
+  --accent:#22d3ee;
+  --success:#34d399;
+  --radius:24px;
+  --shadow:0 20px 60px rgba(0,0,0,.45);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  font-family:'Inter',sans-serif;
+  background:
+  radial-gradient(circle at top left, rgba(56,189,248,.15), transparent 30%),
+  radial-gradient(circle at bottom right, rgba(139,92,246,.15), transparent 30%),
+  var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+}
+
+body::before{
+  content:"";
+  position:fixed;
+  inset:0;
+  background-image:
+  radial-gradient(rgba(255,255,255,.12) 1px, transparent 1px);
+  background-size:38px 38px;
+  pointer-events:none;
+  z-index:-1;
+}
+
+nav{
+  position:fixed;
+  top:0;
+  width:100%;
+  z-index:999;
+  backdrop-filter:blur(18px);
+  background:rgba(5,8,22,.7);
+  border-bottom:1px solid var(--border);
+}
+
+.nav-inner{
+  max-width:1200px;
+  margin:auto;
+  padding:18px 24px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+
+.logo{
+  font-size:1.5rem;
+  font-weight:900;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.nav-links{
+  display:flex;
+  gap:12px;
+}
+
+.nav-links a{
+  text-decoration:none;
+  color:var(--muted);
+  padding:10px 14px;
+  border-radius:12px;
+  transition:.3s;
+}
+
+.nav-links a:hover,
+.nav-links a.active{
+  background:rgba(255,255,255,.08);
+  color:white;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:120px 24px 80px;
+}
+
+.hero{
+  min-height:92vh;
+  display:grid;
+  grid-template-columns:1.2fr .8fr;
+  gap:50px;
+  align-items:center;
+}
+
+.badge{
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+  padding:10px 18px;
+  border-radius:999px;
+  background:rgba(52,211,153,.12);
+  border:1px solid rgba(52,211,153,.25);
+  color:var(--success);
+  margin-bottom:22px;
+}
+
+.badge-dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:var(--success);
+}
+
+.hero h1{
+  font-size:clamp(3rem,7vw,6rem);
+  line-height:.95;
+  letter-spacing:-4px;
+  margin-bottom:18px;
+}
+
+.gradient{
+  background:linear-gradient(135deg,var(--primary),var(--secondary),var(--accent));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+
+.hero p{
+  color:var(--muted);
+  line-height:1.9;
+  font-size:1.1rem;
+  margin-bottom:32px;
+}
+
+.buttons{
+  display:flex;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.btn{
+  text-decoration:none;
+  padding:15px 26px;
+  border-radius:18px;
+  font-weight:700;
+  transition:.3s;
+}
+
+.btn-primary{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  color:white;
+  box-shadow:0 10px 30px rgba(56,189,248,.3);
+}
+
+.btn-primary:hover{
+  transform:translateY(-5px);
+}
+
+.btn-secondary{
+  background:rgba(255,255,255,.05);
+  border:1px solid var(--border);
+  color:white;
+}
+
+.btn-secondary:hover{
+  background:rgba(255,255,255,.1);
+}
+
+.glass{
+  background:var(--card);
+  backdrop-filter:blur(18px);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  box-shadow:var(--shadow);
+}
+
+.profile-card{
+  padding:30px;
+  position:relative;
+  overflow:hidden;
+}
+
+.profile-card::before{
+  content:"";
+  position:absolute;
+  width:240px;
+  height:240px;
+  background:linear-gradient(135deg,var(--primary),transparent);
+  border-radius:50%;
+  top:-100px;
+  right:-100px;
+  opacity:.35;
+}
+
+.avatar{
+  width:140px;
+  height:140px;
+  border-radius:30px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  font-size:4rem;
+  margin-bottom:24px;
+}
+
+.info{
+  display:grid;
+  gap:16px;
+}
+
+.info-item{
+  background:rgba(255,255,255,.05);
+  padding:16px;
+  border-radius:16px;
+}
+
+.info-item small{
+  display:block;
+  color:var(--muted);
+  margin-bottom:6px;
+}
+
+section{
+  margin-top:100px;
+}
+
+.section-title{
+  margin-bottom:40px;
+}
+
+.section-title span{
+  color:var(--primary);
+  text-transform:uppercase;
+  font-size:.85rem;
+  letter-spacing:2px;
+}
+
+.section-title h2{
+  font-size:clamp(2rem,5vw,3.5rem);
+  margin-top:12px;
+}
+
+.grid{
+  display:grid;
+  gap:24px;
+}
+
+.skills-grid,
+.projects-grid,
+.extra-grid{
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+
+.card{
+  padding:30px;
+}
+
+.card p{
+  color:var(--muted);
+  line-height:1.8;
+}
+
+.icon{
+  width:70px;
+  height:70px;
+  border-radius:20px;
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:2rem;
+  margin-bottom:22px;
+}
+
+.tags{
+  display:flex;
+  flex-wrap:wrap;
+  gap:10px;
+  margin-top:20px;
+}
+
+.tag{
+  padding:8px 14px;
+  border-radius:999px;
+  background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.06);
+  color:#dbeafe;
+  font-size:.85rem;
+}
+
+.timeline{
+  position:relative;
+  padding-left:30px;
+}
+
+.timeline::before{
+  content:"";
+  position:absolute;
+  left:8px;
+  top:0;
+  bottom:0;
+  width:2px;
+  background:linear-gradient(var(--primary),transparent);
+}
+
+.timeline-item{
+  position:relative;
+  margin-bottom:40px;
+}
+
+.timeline-item::before{
+  content:"";
+  position:absolute;
+  width:18px;
+  height:18px;
+  border-radius:50%;
+  background:var(--primary);
+  left:-30px;
+  top:8px;
+}
+
+.contact{
+  text-align:center;
+  padding:60px 30px;
+}
+
+.contact-links{
+  margin-top:30px;
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:16px;
+}
+
+.contact-links a{
+  text-decoration:none;
+  padding:15px 24px;
+  border-radius:18px;
+  background:rgba(255,255,255,.06);
+  border:1px solid var(--border);
+  color:white;
+  transition:.3s;
+}
+
+.contact-links a:hover{
+  background:linear-gradient(135deg,var(--primary),var(--secondary));
+}
+
+.footer{
+  text-align:center;
+  padding:30px;
+  color:var(--muted);
+}
+
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:all .8s ease;
+}
+
+.reveal.active{
+  opacity:1;
+  transform:translateY(0);
+}
+
+@media(max-width:900px){
+
+.hero{
+  grid-template-columns:1fr;
+}
+
+}
+
+@media(max-width:700px){
+
+.nav-links{
+  display:none;
+}
+
+.hero h1{
+  letter-spacing:-2px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="logo">PM.</div>
+
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+
+<section class="hero">
+
+<div class="reveal">
+
+<div class="badge">
+<div class="badge-dot"></div>
+Available for Opportunities
+</div>
+
+<h1>
+Philip <br>
+<span class="gradient">Matsangaise</span>
+</h1>
+
+<p>
+Information Technology Student | Aspiring Software & Systems Developer
+building practical, scalable solutions across software development,
+networking, cloud systems and emerging AI technologies.
+</p>
+
+<div class="buttons">
+<a href="#projects" class="btn btn-primary">View Projects</a>
+<a href="Philip_M_Matsangaise_CV.pdf" class="btn btn-secondary" download>Download CV</a>
+<a href="https://github.com/philipmatsangaise-SEV" class="btn btn-secondary" download>GitHub</a>
+</div>
+
+</div>
+
+<div class="glass profile-card reveal">
+
+<div class="avatar">👨🏽‍💻</div>
+
+<div class="info">
+
+<div class="info-item">
+<small>Phone</small>
+<strong>+263782641711</strong>
+</div>
+
+<div class="info-item">
+<small>Email</small>
+<strong>philipmatsangaise@icloud.com</strong>
+</div>
+
+<div class="info-item">
+<small>Location</small>
+<strong>Harare, Zimbabwe</strong>
+</div>
+
+<div class="info-item">
+<small>Institution</small>
+<strong>Harare Institute of Technology</strong>
+</div>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="about">
+
+<div class="section-title reveal">
+<span>About Me</span>
+<h2>Building modern digital experiences.</h2>
+</div>
+
+<div class="glass card reveal">
+
+<p>
+I am a Part 2 student at the Harare Institute of Technology currently pursuing a BTech Honours Degree in Information Technology.
+</p>
+
+<br>
+
+<p>
+My academic and personal work focuses on software development, networking and cloud-based systems. I have hands-on experience working with multiple programming languages and modern development tools while actively exploring emerging technologies such as Artificial Intelligence, Large Language Models (LLMs), IoT and computational notebooks.
+</p>
+
+</div>
+
+</section>
+
+<section id="projects">
+
+<div class="section-title reveal">
+<span>Projects</span>
+<h2>Featured work & systems.</h2>
+</div>
+
+<div class="grid projects-grid">
+
+<div class="glass card reveal">
+
+<div class="icon">🎥</div>
+
+<h3>SkyEyes Visuals</h3>
+
+<br>
+
+<p>
+Media-focused web platform showcasing photography, videography and drone production work through a visually engaging digital experience.
+</p>
+
+<br>
+
+<a href="https://skyeyesvisuals.mypixieset.com/" target="_blank" class="btn btn-secondary">
+Visit Site
+</a>
+
+</div>
+
+<div class="glass card reveal">
+
+<div class="icon">📦</div>
+
+<h3>Savanna Stock</h3>
+
+<br>
+
+<p>
+Web based livestock marketplace for secure transactions and verified listings.
+</p>
+
+<br>
+
+<a href="https://savannastock.vercel.app/" target="_blank" class="btn btn-secondary">
+Visit Site
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+<section id="skills">
+
+<div class="section-title reveal">
+<span>Technical Skills</span>
+<h2>Technologies & expertise.</h2>
+</div>
+
+<div class="grid skills-grid">
+
+<div class="glass card reveal">
+<div class="icon">⚡</div>
+<h3>Programming</h3>
+
+<div class="tags">
+<div class="tag">Python</div>
+<div class="tag">Java</div>
+<div class="tag">C#</div>
+</div>
+</div>
+
+<div class="glass card reveal">
+<div class="icon">🌐</div>
+<h3>Web Development</h3>
+
+<div class="tags">
+<div class="tag">HTML</div>
+<div class="tag">CSS</div>
+<div class="tag">JavaScript</div>
+</div>
+</div>
+
+<div class="glass card reveal">
+<div class="icon">☁️</div>
+<h3>Cloud & Tools</h3>
+
+<div class="tags">
+<div class="tag">GitHub</div>
+<div class="tag">Vercel</div>
+<div class="tag">Render</div>
+<div class="tag">Aiven</div>
+</div>
+</div>
+
+<div class="glass card reveal">
+<div class="icon">🌐</div>
+<h3>Networking</h3>
+
+<div class="tags">
+<div class="tag">Cisco Packet Tracer</div>
+</div>
+</div>
+
+</div>
+
+</section>
+
+<section id="experience">
+
+<div class="section-title reveal">
+<span>Experience</span>
+<h2>Education & journey.</h2>
+</div>
+
+<div class="glass card timeline reveal">
+
+<div class="timeline-item">
+<h3>Harare Institute of Technology</h3>
+<br>
+<p>
+Bachelor of Technology Honours Degree in Information Technology.
+Expected graduation year: 2028.
+</p>
+</div>
+
+<div class="timeline-item">
+<h3>Creative & Technical Work</h3>
+<br>
+<p>
+drone pilot, videographer, photographer, editor and sound engineer.
+</p>
+</div>
+
+</div>
+
+</section>
+
+<section id="contact">
+
+<div class="glass contact reveal">
+
+<div class="section-title">
+<span>Contact</span>
+<h2>Let’s build something impactful.</h2>
+</div>
+
+<div class="contact-links">
+
+<a href="tel:+263782641711">
+Call Me
+</a>
+
+<a href="https://savannastock.vercel.app/" target="_blank">
+Savanna Stock
+</a>
+
+<a href="https://skyeyesvisuals.mypixieset.com/" target="_blank">
+SkyEyes Visuals
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+<div class="footer">
+© 2026 Philip Matsangaise • Premium Portfolio
+</div>
+
+<script>
+
+const reveals = document.querySelectorAll('.reveal');
+
+function revealOnScroll(){
+
+reveals.forEach((el)=>{
+
+const top = el.getBoundingClientRect().top;
+const windowHeight = window.innerHeight;
+
+if(top < windowHeight - 100){
+el.classList.add('active');
+}
+
+});
+
+}
+
+window.addEventListener('scroll', revealOnScroll);
+
+revealOnScroll();
+
+const sections = document.querySelectorAll('section');
+const navLinks = document.querySelectorAll('.nav-links a');
+
+window.addEventListener('scroll', ()=>{
+
+let current = '';
+
+sections.forEach(section=>{
+
+const sectionTop = section.offsetTop - 150;
+
+if(scrollY >= sectionTop){
+current = section.getAttribute('id');
+}
+
+});
+
+navLinks.forEach(link=>{
+
+link.classList.remove('active');
+
+if(link.getAttribute('href') === '#' + current){
+link.classList.add('active');
+}
+
+});
+
+});
+
+</script>
+
+</body>
+</html>
